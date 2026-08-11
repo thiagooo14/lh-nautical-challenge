@@ -1,0 +1,15 @@
+# --- MANIPULAÇÃO E ANÁLISE DE DADOS ---
+pandas
+numpy
+
+# --- EDA & VISUALIZAÇÃO DE DADOS ---
+matplotlib
+seaborn
+plotly
+
+# --- MACHINE LEARNING & PREVISÃO DE DEMANDA ---
+scikit-learn
+
+# --- BANCO DE DADOS & UTILITÁRIOS SQL ---
+sqlalchemy
+duckdb
