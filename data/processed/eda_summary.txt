@@ -1,0 +1,34 @@
+
+======================================================================
+RESUMO EXECUTIVO — Pronto para copiar na plataforma
+======================================================================
+
+PARTE 1 — Visão Geral:
+  • Total de linhas:  48998
+  • Total de colunas: 13
+  • Intervalo de datas: 01/01/2020 a 31/12/2026
+
+PARTE 2 — Estatísticas de 'total':
+  • Mínimo: R$ 32.62
+  • Máximo: R$ 127262.02
+  • Média:  R$ 28704.99
+
+PARTE 3 — Diagnóstico:
+  • Nulos: Apenas 'salesperson_id' tem nulos (24,131 registros, 49.2%).
+    Isso é esperado para pedidos ecommerce sem vendedor associado.
+  • Outliers: 452 registros (0.9%) acima de R$ 82,597.85.
+    São valores plausíveis para artigos náuticos de alto ticket.
+
+  existem 452 registros (0.9%) acima de R$ 82,597.85.
+  São valores plausíveis para artigos náuticos de alto ticket.
+  o cálculo total = subtotal - discount_amount é exato, não existem valores negativos ou zerados.
+  apenas a coluna salesperson_id apresenta nulos, total de 24,131,
+  o que é esperado para pedidos ecommerce sem vendedor associado, mas deve ser dado atenção pra calculos de comissão.
+  além disso possuem 4,847 registros cancelados (9.9%) e 2,451 rascunhos (5.0%).
+  que precisam ser filtradas antes de análises de performance.
+
+CONCLUSÃO:
+  A base apresenta alta integridade matemática e estrutural, 
+  sem duplicatas e com coerência nos valores financeiros. 
+  No entanto, ela exige tratamento prévio antes de ser utilizada 
+  em análises operacionais ou estratégicas.
