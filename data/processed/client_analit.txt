@@ -1,0 +1,14 @@
+1:Para chegar nas categorias mais vendidas eu fiz uma navegação pelo modelo relacional
+interligando 5 tabelas, orders, order_items, product_variants, products e categories, atravéz das PRIMARY KEY e FOREIGN KEY:
+1. orders -> order_items para relacionar os pedidos feitos aos seus respectivos itens comprados.
+2. order_items -> product_variants para mapear qual a variação especifica de produto foi vendida
+3. product_variants -> products para associar a variação ao seu produto principal
+4. products -> categories para indentificar qual categoria pertence cada produto
+a partir desse encadeamento, agrupei os dados por orders.customer_id e calculei o volume total de vendas atravéz do agrupamento
+
+2: Para filtrar os clientes com diversidade minima eu fiz uma junção (JOIN) das tabelas orders até a products, agrupei o resultado por cliente
+e apliquei a conta (COUNT) de products.category_id, usei o DISTINCT para garantir que multiplas compras do mesmo tipo de categoria não inflasse a contagem
+por final utilizei o "HAVING COUNT(DISTINCT p."category_id") >= 13" para filtrar os clientes que tem compras de pelo menos 13 categorias distintas
+
+3: Para garantir a contagem do Top 10 eu isolei os 10 clientes numa CTE (top_10) após isso fiz uma subquery de Restrição "WHERE o."customer_id" IN (SELECT "customer_id" FROM top_10)"
+garantindo assim que o banco de dados ignore todos os outros pedidos na base, e processe apenas os registrados no top_10
