@@ -1,7 +1,7 @@
 import pandas as pd
 import numpy as np
 
-# 1. Carregamento e Unificação do Dataset (Ajustado para data/raw/)
+# 1. CARREGAMENTO E UNIFICAÇÃO
 products = pd.read_csv('data/raw/products.csv')
 variants = pd.read_csv('data/raw/product_variants.csv')
 order_items = pd.read_csv('data/raw/order_items.csv')
@@ -16,6 +16,7 @@ df_merged = (
     .merge(orders, left_on='order_id', right_on='id', suffixes=('_item', '_order'))
 )
 
+# 2. AGREGAÇÃO MENSAL
 df_merged['placed_at'] = pd.to_datetime(df_merged['placed_at'])
 df_merged['ano_mes'] = df_merged['placed_at'].dt.to_period('M')
 
@@ -40,7 +41,11 @@ monthly_sales = (
     .reset_index()
 )
 
-# 2. Construção do Modelo Baseline (Média Móvel de 3 Meses)
+# 3. SEPARAÇÃO TREINO / TESTE
+train = monthly_sales[monthly_sales['ano_mes'] <= '2025-12'].copy()
+test  = monthly_sales[monthly_sales['ano_mes'] >= '2026-01'].copy()
+
+# 4. BASELINE: MÉDIA MÓVEL DE 3 MESES
 monthly_sales['previsao_baseline'] = (
     monthly_sales['quantity']
     .shift(1)
@@ -48,16 +53,14 @@ monthly_sales['previsao_baseline'] = (
     .mean()
 )
 
-# 3. Previsão para o Primeiro Trimestre de 2026 (Q1 2026)
-q1_2026_period = [pd.Period('2026-01', 'M'), pd.Period('2026-02', 'M'), pd.Period('2026-03', 'M')]
-df_q1_2026 = monthly_sales[monthly_sales['ano_mes'].isin(q1_2026_period)].copy()
+# 5. AVALIAÇÃO NO Q1 2026
+q1_2026 = monthly_sales[monthly_sales['ano_mes'] >= '2026-01'].copy()
 
-# 4. Cálculo do MAE (Mean Absolute Error)
-df_q1_2026['erro_absoluto'] = (df_q1_2026['quantity'] - df_q1_2026['previsao_baseline']).abs()
-mae = df_q1_2026['erro_absoluto'].mean()
+q1_2026['erro_absoluto'] = (q1_2026['quantity'] - q1_2026['previsao_baseline']).abs()
+mae = q1_2026['erro_absoluto'].mean()
 
 print("=== PREVISÃO BASELINE VS REAL (Q1 2026) ===")
-for _, row in df_q1_2026.iterrows():
+for _, row in q1_2026.iterrows():
     print(f"Mês: {row['ano_mes']} | Real: {row['quantity']:4.0f} unidades | Previsão: {row['previsao_baseline']:6.2f} unidades")
 
 print("-" * 50)
