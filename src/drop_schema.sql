@@ -1,0 +1,25 @@
+-- psql -h localhost -U postgres -d lh_nautical -f src/drop_schema.sql
+DROP TABLE IF EXISTS "addresses" CASCADE;
+DROP TABLE IF EXISTS "attributes" CASCADE;
+DROP TABLE IF EXISTS "brands" CASCADE;
+DROP TABLE IF EXISTS "categories" CASCADE;
+DROP TABLE IF EXISTS "customers" CASCADE;
+DROP TABLE IF EXISTS "employees" CASCADE;
+DROP TABLE IF EXISTS "fiscal_invoices" CASCADE;
+DROP TABLE IF EXISTS "goods_receipt_items" CASCADE;
+DROP TABLE IF EXISTS "goods_receipts" CASCADE;
+DROP TABLE IF EXISTS "locations" CASCADE;
+DROP TABLE IF EXISTS "order_items" CASCADE;
+DROP TABLE IF EXISTS "orders" CASCADE;
+DROP TABLE IF EXISTS "payments" CASCADE;
+DROP TABLE IF EXISTS "product_suppliers" CASCADE;
+DROP TABLE IF EXISTS "product_variants" CASCADE;
+DROP TABLE IF EXISTS "products" CASCADE;
+DROP TABLE IF EXISTS "purchase_order_items" CASCADE;
+DROP TABLE IF EXISTS "purchase_orders" CASCADE;
+DROP TABLE IF EXISTS "return_items" CASCADE;
+DROP TABLE IF EXISTS "returns" CASCADE;
+DROP TABLE IF EXISTS "stock_levels" CASCADE;
+DROP TABLE IF EXISTS "stock_movements" CASCADE;
+DROP TABLE IF EXISTS "suppliers" CASCADE;
+DROP TABLE IF EXISTS "variant_attribute_values" CASCADE;
