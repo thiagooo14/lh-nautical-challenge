@@ -1,0 +1,9 @@
+Porque uma tabela de datas?
+A tabela orders só gerou linha quando houve venda. um dia sem venda não aparece como 0 (zero), ele não existe na tabela.
+se agrupar diretamente nela, esses dias somem do cálculo e a média fica inflada. O calendário garante uma linha para cada data do período.
+Com LEFT JOIN partindo do calendário (não das vendas), todo dia sobrevive; onde não há venda, o COALESCE(valor, 0) insere o zero.
+
+O que acontece com a média em dias sem venda?
+como os dias sem venda não mostram na tabela, eles não são contados para a média, deixando os valores inlfados.
+se passar os valores de 0(zero) para os dias sem venda o calculos fica mais real, pois Dias da semana com mais 0 (zeros) puxam a média para baixo
+nesse caso a Quinta feira seria o pior dia da semana para vendas, tendo 20 das 366 quintas, sem venda!

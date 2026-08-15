@@ -1,0 +1,13 @@
+A matriz foi construída unificando os datasets via JOIN para ligar cada cliente aos produtos que comprou.
+A interação foi codificada em binário — 1 se o cliente comprou o produto ao menos uma vez, 0 caso contrário.
+e pivotada em uma matriz Usuário × Produto. Para calcular similaridade entre produtos, a matriz foi transposta:
+cada linha passou a representar um produto e cada coluna um cliente.
+
+A similaridade de cosseno mede o ângulo entre os vetores de dois produtos.
+Quanto mais clientes em comum compraram ambos, mais próxima de 1; sem clientes em comum, 0.
+Nesse contexto, ela captura co-ocorrência: clientes que levaram o Motor de Popa 1949 também tendem a comprar itens com alta similaridade.
+
+Uma limitação é o popularity bias:
+produtos muito vendidos aparecem no histórico de quase todos os clientes, 
+gerando alta similaridade com qualquer item e fazendo o modelo recomendar o popular em vez do complementar.
+Além disso, o método ignora frequência e quantidade — comprar 10 unidades ou 1 vale o mesmo.

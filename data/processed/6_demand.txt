@@ -1,0 +1,16 @@
+Como o baseline foi construído?
+
+Os datasets foram unificados via JOIN, filtrando para a "Bússola de Bordo 702".
+Os dados foram reamostrados em escala mensal, preenchendo meses sem vendas com zero.
+A previsão de cada mês T é a média aritmética simples das vendas dos 3 meses imediatamente anteriores (T-1, T-2, T-3).
+
+Como evitou data leakage?
+Foi aplicado shift(1) antes do rolling(window=3), garantindo que a previsão do mês T utilize estritamente dados anteriores a T.
+Não há vazamento de informação futura: para prever fevereiro de 2026,
+o modelo usa novembro e dezembro de 2025 mais janeiro de 2026 (já observado); para março,
+usa dezembro de 2025 mais janeiro e fevereiro de 2026. Em nenhum momento um m posterior a T entra no cálculo de T.
+
+Uma limitação do modelo proposto:
+A média móvel simples é um modelo estático que assume estabilidade contínua.
+Não captura sazonalidade nem tendência. Em produtos náuticos com alta sazonalidade, isso gera lag:
+subestima picos de demanda e continua prevendo volumes altos após o fim da temporada, quando as vendas já caíram.
